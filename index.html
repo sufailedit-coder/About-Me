@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SufailTheHacker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --accent:#6366f1;
+  --accent2:#22d3ee;
+}
+
+/* 🌙 DARK HACKER MODE */
+body.dark{
+  --bg:#0b0f19;
+  --card:#121829;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --accent:#22d3ee;
+  --accent2:#38bdf8;
+}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:.4s;
+  overflow-x:hidden;
+}
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:90px 20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+section.show{opacity:1;transform:none}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);
+  z-index:10;
+}
+body.dark header{background:rgba(11,15,25,.9)}
+nav{
+  max-width:1100px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h1{font-size:22px;font-weight:700}
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--text);
+}
+.toggle{cursor:pointer;font-size:18px}
+
+/* ================= HERO ================= */
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+  align-items:center;
+}
+.hero h2{font-size:44px}
+.hero span{color:var(--accent)}
+.hero p{margin:20px 0;color:var(--muted)}
+
+/* ================= AVATAR ================= */
+.avatar-core{
+  position:relative;
+  width:280px;
+  margin:auto;
+  animation:float 4s infinite;
+}
+@keyframes float{50%{transform:translateY(-14px)}}
+.avatar{
+  width:100%;
+  border-radius:50%;
+  box-shadow:0 25px 50px rgba(0,0,0,.3);
+}
+.avatar-core::before{
+  content:'';
+  position:absolute;
+  inset:-25px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--accent),transparent 70%);
+  opacity:.5;
+  animation:pulse 3s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.2)}}
+
+/* ================= TERMINAL ================= */
+.terminal{
+  background:#000;
+  color:#00ff9c;
+  font-family:monospace;
+  padding:20px;
+  border-radius:14px;
+  height:220px;
+  overflow:hidden;
+}
+
+/* ================= CARDS ================= */
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  margin-bottom:20px;
+}
+
+/* ================= TIMELINE ================= */
+.timeline{
+  border-left:3px solid var(--accent);
+  padding-left:25px;
+}
+
+/* ================= SKILLS ================= */
+.skill{margin:15px 0}
+.bar{
+  height:10px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+}
+body.dark .bar{background:#1f2937}
+.fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:2s;
+}
+
+/* ================= CERT ================= */
+.cert{
+  padding:12px 18px;
+  border-radius:999px;
+  display:inline-block;
+  margin:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;
+}
+
+/* ================= CONTACT ================= */
+.contact p{
+  margin:12px 0;
+  font-size:16px;
+}
+.contact a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+}
+.contact a:hover{text-decoration:underline}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Sufail</h1>
+<div>
+<a href="#timeline">Path</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certs">Certs</a>
+<a href="#contact">Contact</a>
+<span class="toggle" onclick="toggleDark()">🌙</span>
+</div>
+</nav>
+</header>
+
+<section class="hero show">
+<div>
+<h2>Hi, I’m <span>Sufail</span><br>Developer & Ethical Hacker</h2>
+<p>I build secure web applications and analyze systems from an attacker’s mindset — ethically.</p>
+</div>
+<div class="avatar-core">
+<img src="sufail1.webp" class="avatar">
+</div>
+</section>
+
+<section>
+<h3>Hacker Terminal</h3>
+<div class="terminal" id="terminal"></div>
+</section>
+
+<section id="timeline">
+<h3>Cybersecurity Learning Path</h3>
+<div class="card timeline">
+<p><b>Foundation:</b> Networking, HTTP, Linux</p>
+<p><b>Web Security:</b> OWASP Top 10, Auth flaws</p>
+<p><b>Ethical Hacking:</b> Recon & vulnerability analysis</p>
+<p><b>Secure Dev:</b> RBAC, validation, audit mindset</p>
+</div>
+</section>
+
+<section id="skills">
+<h3>Skills</h3>
+<div class="card">
+<div class="skill">Web Development<div class="bar"><div class="fill" data="90"></div></div></div>
+<div class="skill">Secure Coding<div class="bar"><div class="fill" data="85"></div></div></div>
+<div class="skill">Web Security<div class="bar"><div class="fill" data="80"></div></div></div>
+<div class="skill">Ethical Hacking<div class="bar"><div class="fill" data="75"></div></div></div>
+</div>
+</section>
+
+<section id="projects">
+<h3>Projects (Security Focused)</h3>
+<div class="card">
+<h4>Stock Management System</h4>
+<p>RBAC, input validation, audit-aware design.</p>
+</div>
+<div class="card">
+<h4>Business Management App</h4>
+<p>Permission-based modules & secure APIs.</p>
+</div>
+</section>
+
+<section id="certs">
+<h3>Certifications</h3>
+<div class="card">
+<span class="cert">CEH (Planned)</span>
+<span class="cert">Security+ (Planned)</span>
+<span class="cert">Web Security Training</span>
+</div>
+</section>
+
+<!-- ✅ CONTACT SECTION ADDED -->
+<section id="contact">
+<h3>Contact Me</h3>
+<div class="card contact">
+<p>📧 Email: <a href="mailto:sufailedit@gmail.com">sufailedit@gmail.com</a></p>
+<p>📱 WhatsApp: <a href="https://wa.me/919710503036" target="_blank">+91 97105 03036</a></p>
+<p>💻 GitHub: <a href="https://github.com/sufailedit-coder" target="_blank">github.com/sufailedit-coder</a></p>
+<p>🌐 Open to: Freelance • Full-time • Security roles</p>
+</div>
+</section>
+
+<footer>
+© 2025 Sufail — Ethical • Secure • Powerful
+</footer>
+
+<script>
+/* TERMINAL */
+const t=document.getElementById("terminal");
+const lines=[
+"> whoami",
+"sufail_eth_hacker",
+"> scanning web_app",
+"[+] OWASP checks completed",
+"[+] No critical vulnerabilities",
+"> secure_by_design = true"
+];
+let i=0,j=0;
+(function type(){
+  if(i<lines.length){
+    if(j<lines[i].length){
+      t.innerHTML+=lines[i][j++];
+    }else{
+      t.innerHTML+="<br>";
+      i++;j=0;
+    }
+    setTimeout(type,40);
+  }
+})();
+
+/* SKILL BARS */
+document.querySelectorAll(".fill").forEach(f=>{
+  new IntersectionObserver(e=>{
+    if(e[0].isIntersecting)
+      f.style.width=f.getAttribute("data")+"%";
+  },{threshold:.6}).observe(f);
+});
+
+/* DARK MODE */
+function toggleDark(){
+  document.body.classList.toggle("dark");
+  localStorage.dark=document.body.classList.contains("dark");
+}
+if(localStorage.dark==="true") document.body.classList.add("dark");
+
+/* SCROLL REVEAL */
+document.querySelectorAll("section").forEach(s=>{
+  new IntersectionObserver(e=>{
+    e[0].isIntersecting && s.classList.add("show");
+  },{threshold:.2}).observe(s);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
